@@ -1,7 +1,7 @@
 import z from "zod";
 export const unitConversionSchema = z
   .object({
-    temp: z.coerce.number(),
+    temp: z.number(),
     fromUnit: z.enum(["Celsius", "Fahrenheit", "Kelvin"]),
     toUnit: z.enum(["Celsius", "Fahrenheit", "Kelvin"]),
   })

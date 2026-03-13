@@ -1,9 +1,9 @@
-import z from "zod";
+import { z } from "zod";
 
 export const calculatorSchema = z
   .object({
-    num1: z.coerce.number(),
-    num2: z.coerce.number(),
+    num1: z.number(),
+    num2: z.number(),
     operator: z.enum(["+", "-", "*", "/", "%"]),
   })
   .refine(

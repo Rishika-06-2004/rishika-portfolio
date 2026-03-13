@@ -70,9 +70,8 @@ export default function UnitConversion() {
             <FieldGroup>
               <form.AppField name="temp">
                 {(field) => (
-                  <field.FormInputField
+                  <field.FormNumberField
                     label="Temperature"
-                    type="number"
                     placeholder="Enter the temperature"
                   />
                 )}

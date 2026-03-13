@@ -5,7 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAppForm } from "@/lib/form";
 import { calculatorSchema } from "@/lib/schema/calculator";
 import { FieldGroup } from "@/components/ui/field";
-import { CalculatorInputType } from "@/lib/schema/calculator";
 export default function MyCalculator() {
   const [result, setResult] = useState(0);
 
@@ -16,12 +15,11 @@ export default function MyCalculator() {
     defaultValues: {
       num1: 0,
       num2: 0,
-      operator: "+" as CalculatorInputType["operator"],
+      operator: "+",
     },
     onSubmit: async ({ value }) => {
-      const { operator } = value;
-      const num1 = Number(value.num1);
-      const num2 = Number(value.num2);
+      const { operator, num1, num2 } = value;
+
       switch (operator) {
         case "+":
           setResult(num1 + num2);
@@ -38,8 +36,6 @@ export default function MyCalculator() {
         case "%":
           setResult(num1 % num2);
           break;
-        default:
-          setResult(0);
       }
     },
   });
@@ -67,9 +63,8 @@ export default function MyCalculator() {
             <FieldGroup>
               <form.AppField name="num1">
                 {(field) => (
-                  <field.FormInputField
+                  <field.FormNumberField
                     label="First Number"
-                    type="number"
                     placeholder="Enter first number"
                   />
                 )}
@@ -77,9 +72,8 @@ export default function MyCalculator() {
 
               <form.AppField name="num2">
                 {(field) => (
-                  <field.FormInputField
+                  <field.FormNumberField
                     label="Second Number"
-                    type="number"
                     placeholder="Enter second number"
                   />
                 )}

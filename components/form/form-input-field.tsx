@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 type FormInputFieldProps = Omit<
   React.ComponentProps<"input">,
-  "value" | "onChange" | "onBlur"
+  "value" | "onBlur"
 > & {
   label?: React.ReactNode;
   description?: string;
@@ -18,6 +18,7 @@ export function FormInputField({
   description,
   className,
   labelClassName,
+  onChange,
   ...rest
 }: FormInputFieldProps) {
   const field = useFieldContext<string>();
@@ -36,7 +37,10 @@ export function FormInputField({
         id={field.name}
         value={field.state.value}
         onBlur={field.handleBlur}
-        onChange={(e) => field.handleChange(e.target.value)}
+        onChange={(e) => {
+          field.handleChange(e.target.value);
+          onChange?.(e);
+        }}
         aria-invalid={isInvalid}
         {...rest}
       />
