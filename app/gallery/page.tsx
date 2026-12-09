@@ -6,6 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import SectionBackground from "@/components/common/section-background";
 import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
@@ -72,8 +73,10 @@ export default function Gallery() {
   };
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#050816,#0b1026,#120a2e)] pb-16">
-      <div className="mx-auto w-full max-w-6xl px-5 py-14">
+    <div className="relative min-h-screen overflow-hidden pb-16">
+      <SectionBackground />
+
+      <div className="relative mx-auto w-full max-w-6xl px-5 py-14">
         <h1 className="text-3xl font-bold text-white md:text-4xl">
           My Artwork Gallery
         </h1>

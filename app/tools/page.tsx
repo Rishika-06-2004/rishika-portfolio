@@ -8,6 +8,7 @@ import {
 import { ArrowRight, Calculator, Thermometer } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import SectionBackground from "@/components/common/section-background";
 
 export const metadata: Metadata = {
   title: "Tools - Rishika Bhowmick",
@@ -35,8 +36,9 @@ const tools = [
 
 export default function ToolsPage() {
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#050816,#0b1026,#120a2e)] pb-16">
-      <div className="mx-auto w-full max-w-6xl px-5 py-14">
+    <div className="relative min-h-screen overflow-hidden pb-16">
+      <SectionBackground />
+      <div className="relative mx-auto w-full max-w-6xl px-5 py-14">
         <h1 className="text-3xl font-bold text-white md:text-4xl">My Tools</h1>
         <span className="mt-3 block h-1 w-16 rounded-full bg-linear-to-r from-purple-500 to-pink-500" />
         <p className="mt-4 max-w-xl leading-relaxed text-slate-400">

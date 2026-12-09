@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { ArrowLeft, ArrowRight, Thermometer } from "lucide-react";
 import Link from "next/link";
+import SectionBackground from "@/components/common/section-background";
 
 const unitSymbol = (unit: string) =>
   unit === "Celsius" ? "°C" : unit === "Fahrenheit" ? "°F" : "K";
@@ -57,8 +58,9 @@ export default function UnitConversion() {
   });
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#050816,#0b1026,#120a2e)] px-5 py-16">
-      <div className="mx-auto w-full max-w-lg">
+    <div className="relative min-h-screen overflow-hidden px-5 py-16">
+      <SectionBackground />
+      <div className="relative mx-auto w-full max-w-lg">
         <Link
           href="/tools"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-pink-400"
