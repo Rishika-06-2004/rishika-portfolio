@@ -10,12 +10,18 @@ import {
   CardTitle,
   CardContent,
   CardDescription,
-  CardFooter,
 } from "@/components/ui/card";
+import { ArrowLeft, ArrowRight, Thermometer } from "lucide-react";
+import Link from "next/link";
+
+const unitSymbol = (unit: string) =>
+  unit === "Celsius" ? "°C" : unit === "Fahrenheit" ? "°F" : "K";
+
 export default function UnitConversion() {
   const [result, setResult] = useState<{ value: number; unit: string } | null>(
     null,
   );
+  const [inputSummary, setInputSummary] = useState("");
 
   const form = useAppForm({
     validators: {
@@ -23,8 +29,8 @@ export default function UnitConversion() {
     },
     defaultValues: {
       temp: 0,
-      fromUnit: "",
-      toUnit: "",
+      fromUnit: "Celsius",
+      toUnit: "Fahrenheit",
     },
     onSubmit: async ({ value }) => {
       const { temp, fromUnit, toUnit } = value;
@@ -44,81 +50,112 @@ export default function UnitConversion() {
         temperatureConverted = ((temperature - 273.15) * 9) / 5 + 32;
       }
       setResult({ value: temperatureConverted, unit: toUnit });
+      setInputSummary(
+        `${Number(temperature.toFixed(2))}${unitSymbol(fromUnit)} to ${unitSymbol(toUnit)}`,
+      );
     },
   });
+
   return (
-    <div className="">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          form.handleSubmit();
-        }}
-      >
-        <Card
-          className="mx-auto w-full max-w-lg mt-10 mb-10 px-6
-                      bg-linear-to-r from from-yellow-200 via-gray-200 to-pink-200 text-black
-                      dark:bg-linear-to-r dark:from-purple-900 dark:via-gray-700 dark:to-violet-900 dark:text-white"
+    <div className="min-h-screen bg-[linear-gradient(180deg,#050816,#0b1026,#120a2e)] px-5 py-16">
+      <div className="mx-auto w-full max-w-lg">
+        <Link
+          href="/tools"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-pink-400"
         >
-          <CardHeader>
-            <CardTitle>Temperature Conversion</CardTitle>
-            <CardDescription>
-              Convert Units with ease! <br />
-              Example: "Fahrenheit" to "Celsius"
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <FieldGroup>
-              <form.AppField name="temp">
-                {(field) => (
-                  <field.FormNumberField
-                    label="Temperature"
-                    placeholder="Enter the temperature"
-                  />
-                )}
-              </form.AppField>
+          <ArrowLeft className="h-4 w-4" />
+          All tools
+        </Link>
 
-              <form.AppField name="fromUnit">
-                {(field) => (
-                  <field.FormSelectField
-                    label="From Unit"
-                    options={[
-                      { label: "Celsius", value: "Celsius" },
-                      { label: "Fahrenheit", value: "Fahrenheit" },
-                      { label: "Kelvin", value: "Kelvin" },
-                    ]}
-                  />
-                )}
-              </form.AppField>
+        <form
+          className="mt-6"
+          onSubmit={(e) => {
+            e.preventDefault();
+            form.handleSubmit();
+          }}
+        >
+          <Card className="border-white/10 bg-white/5 text-white backdrop-blur">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-2xl text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-purple-500 to-pink-500">
+                  <Thermometer className="h-5 w-5" aria-hidden />
+                </span>
+                Temperature Converter
+              </CardTitle>
+              <CardDescription className="text-slate-400">
+                Convert between Celsius, Fahrenheit and Kelvin with ease.
+              </CardDescription>
 
-              <form.AppField name="toUnit">
-                {(field) => (
-                  <field.FormSelectField
-                    label="To Unit"
-                    options={[
-                      { label: "Celsius", value: "Celsius" },
-                      { label: "Fahrenheit", value: "Fahrenheit" },
-                      { label: "Kelvin", value: "Kelvin" },
-                    ]}
-                  />
-                )}
-              </form.AppField>
-            </FieldGroup>
-            <br />
-            <Button
-              type="submit"
-              className="bg-linear-to-r from-green-400 mx-auto"
-            >
-              Submit
-            </Button>
-          </CardContent>
-          <CardFooter>
-            Result:{" "}
-            {result
-              ? `${result.value.toFixed(2)} ${result.unit === "Celsius" ? "°C" : result.unit === "Fahrenheit" ? "°F" : "K"}`
-              : " "}
-          </CardFooter>
-        </Card>
-      </form>
+              <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-black/40 p-5">
+                <div className="text-center">
+                  <p className="text-xs tracking-wide text-slate-400 uppercase">
+                    {inputSummary ? inputSummary.split(" to ")[0] : "From"}
+                  </p>
+                  <ArrowRight className="mx-auto mt-1 hidden h-4 w-4 text-slate-500" />
+                </div>
+                <ArrowRight className="h-5 w-5 text-pink-400" aria-hidden />
+                <div className="text-center">
+                  <p className="font-mono text-2xl font-bold break-all text-white">
+                    {result
+                      ? `${result.value.toFixed(2)}${unitSymbol(result.unit)}`
+                      : "0.00"}
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    {result ? unitSymbol(result.unit) : "Result"}
+                  </p>
+                </div>
+              </div>
+            </CardHeader>
+
+            <CardContent>
+              <FieldGroup>
+                <form.AppField name="temp">
+                  {(field) => (
+                    <field.FormNumberField
+                      label="Temperature"
+                      placeholder="Enter the temperature"
+                    />
+                  )}
+                </form.AppField>
+
+                <form.AppField name="fromUnit">
+                  {(field) => (
+                    <field.FormSelectField
+                      label="From Unit"
+                      options={[
+                        { label: "Celsius (°C)", value: "Celsius" },
+                        { label: "Fahrenheit (°F)", value: "Fahrenheit" },
+                        { label: "Kelvin (K)", value: "Kelvin" },
+                      ]}
+                    />
+                  )}
+                </form.AppField>
+
+                <form.AppField name="toUnit">
+                  {(field) => (
+                    <field.FormSelectField
+                      label="To Unit"
+                      options={[
+                        { label: "Celsius (°C)", value: "Celsius" },
+                        { label: "Fahrenheit (°F)", value: "Fahrenheit" },
+                        { label: "Kelvin (K)", value: "Kelvin" },
+                      ]}
+                    />
+                  )}
+                </form.AppField>
+              </FieldGroup>
+
+              <Button
+                type="submit"
+                size="lg"
+                className="mt-4 w-full bg-linear-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600"
+              >
+                Convert
+              </Button>
+            </CardContent>
+          </Card>
+        </form>
+      </div>
     </div>
   );
 }
