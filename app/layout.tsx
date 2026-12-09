@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rishika Bhowmick - Portfolio",
+  title: "Rishika Bhowmick -Portfolio",
   description:
-    "Portfolio of Rishika Bhowmick, M.Sc. Computer Science student at the University of Calcutta — projects in Generative AI, machine learning, distributed systems and full-stack web development.",
+    "Welcome to my portfolio website!  I'm a passoniate web developer.",
 };
 
 export default function RootLayout({

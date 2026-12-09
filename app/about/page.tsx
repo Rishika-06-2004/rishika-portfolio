@@ -16,7 +16,7 @@ const faqs = [
     value: "myself",
     question: "Who are you?",
     answer:
-      "I am Rishika Bhowmick, an M.Sc. Computer Science student at the University of Calcutta (Technology Campus, Salt Lake, Kolkata) with strong analytical and problem-solving abilities, supported by solid foundations in programming, data structures, algorithms, and database systems.",
+      "I am a computer science student passionate about web development and creativity.",
   },
   {
     value: "cs",
@@ -39,17 +39,7 @@ const faqs = [
   {
     value: "projects",
     question: "What type of projects do you like to built ?",
-    answer: (
-      <>
-        I like building creative and useful applications — from a Generative
-        AI (RAG) study assistant and a machine learning grade-prediction
-        model to full-stack web apps like CareerBridge. See them all in my{" "}
-        <Link href="/#projects" className="text-violet-900">
-          Projects section
-        </Link>
-        .
-      </>
-    ),
+    answer: "I like building creative and useful web applications.",
   },
   {
     value: "goals",
