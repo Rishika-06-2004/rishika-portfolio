@@ -57,8 +57,12 @@ export default function ToolsPage() {
               >
                 <Card className="h-full border-white/10 bg-white/5 text-white backdrop-blur transition-all duration-300 group-hover:-translate-y-1 group-hover:border-pink-400/50 group-hover:bg-white/10">
                   <CardHeader>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-purple-500 to-pink-500 shadow-lg">
-                      <Icon className="h-6 w-6 text-white" aria-hidden />
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-purple-600 to-pink-600 ring-1 ring-white/25 shadow-lg">
+                      <Icon
+                        className="h-6 w-6 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                        strokeWidth={2.4}
+                        aria-hidden
+                      />
                     </span>
                     <CardTitle className="text-xl text-white">
                       {tool.title}

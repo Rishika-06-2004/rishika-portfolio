@@ -72,8 +72,12 @@ export default function DesktopPreview({
                           href={toolsMenuItem.href}
                           className="group flex items-center gap-3 rounded-lg p-2.5 transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
                         >
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-purple-500 to-pink-500 text-white shadow-sm">
-                            <Icon className="h-4 w-4" aria-hidden />
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-purple-600 to-pink-600 text-white ring-1 ring-white/25 shadow-sm">
+                            <Icon
+                              className="h-[18px] w-[18px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+                              strokeWidth={2.4}
+                              aria-hidden
+                            />
                           </span>
                           <span className="min-w-0">
                             <span className="block text-sm font-medium text-white">
