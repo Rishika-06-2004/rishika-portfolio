@@ -59,17 +59,17 @@ export default function SkillsSection() {
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col items-stretch gap-2 p-2.5 pt-0 text-sm">
             <div className="mt-3 space-y-1 text-md bg-yellow-100 text-pink-800 dark:bg-green-900 dark:text-pink-400">
-              {skillCategories.map((skillCategory, index) => (
-                <>
-                  <h3 key={index} className="font-semibold mt-2">
+              {skillCategories.map((skillCategory) => (
+                <div key={skillCategory.name}>
+                  <h3 className="font-semibold mt-2">
                     {skillCategory.name}
                   </h3>
                   <ul className="ml-5 list-disc">
-                    {skillCategory.skills.map((item, i) => (
-                      <li key={i}>{item}</li>
+                    {skillCategory.skills.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </>
+                </div>
               ))}
             </div>
           </CollapsibleContent>

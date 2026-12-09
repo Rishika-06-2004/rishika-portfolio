@@ -43,8 +43,8 @@ export default function MobilePreview({
             <DropdownMenuSubTrigger>Tools</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent className="bg-cyan-300 dark:bg-blue-900 text-black dark:text-white">
-                {toolsMenuItems.map((toolsMenuItem, index) => (
-                  <DropdownMenuItem asChild>
+                {toolsMenuItems.map((toolsMenuItem) => (
+                  <DropdownMenuItem key={toolsMenuItem.href} asChild>
                     <Link href={toolsMenuItem.href}>{toolsMenuItem.text}</Link>
                   </DropdownMenuItem>
                 ))}
