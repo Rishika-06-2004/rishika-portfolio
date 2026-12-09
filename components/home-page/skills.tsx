@@ -65,9 +65,11 @@ export default function SkillsSection() {
     },
   ];
   return (
-    <Card className="flex h-full w-full flex-col overflow-hidden transition-transform duration-300 hover:scale-[1.02]">
-      <div className="relative h-52 overflow-hidden rounded-t-xl bg-[linear-gradient(160deg,#0b1026,#3b0764_60%,#831843)]">
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
+    <Card className="flex h-full w-full flex-col overflow-hidden border-white/10 bg-[#0b1026]/90 text-slate-100 transition-transform duration-300 hover:scale-[1.02]">
+      <div className="relative h-52 overflow-hidden rounded-t-xl bg-[linear-gradient(160deg,#0b1026,#241045_55%,#3b1140)]">
+        <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
+        <div className="animate-float-slower absolute -top-14 right-0 h-40 w-40 rounded-full bg-pink-600/25 blur-3xl" />
+        <div className="animate-float-slow absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-purple-600/30 blur-3xl" />
         <p className="absolute top-4 left-5 font-mono text-xs tracking-wider text-pink-200/80">
           $ skills --list
         </p>
@@ -104,7 +106,7 @@ export default function SkillsSection() {
           Skilled in programming languages and frontend development, with basic
           knowledge of backend technologies and databases.
         </p>
-        <Collapsible className="mt-auto rounded-md data-[state=open]:bg-muted">
+        <Collapsible className="mt-auto rounded-md data-[state=open]:bg-white/5">
           <CollapsibleTrigger asChild>
             <Button variant="ghost" className="group w-full">
               Click to view

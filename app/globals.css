@@ -142,6 +142,16 @@
   }
 }
 
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 9s linear infinite;
+}
+
 @keyframes float-slow {
   0%,
   100% {
@@ -216,7 +226,8 @@
   .marquee-slow,
   .animate-aurora,
   .animate-float-slow,
-  .animate-float-slower {
+  .animate-float-slower,
+  .animate-spin-slow {
     animation: none !important;
   }
 }

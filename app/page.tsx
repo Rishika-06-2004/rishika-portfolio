@@ -51,23 +51,35 @@ export default function MyWeb() {
       <div className="relative overflow-hidden">
         <div
           aria-hidden
-          className="animate-aurora pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,#050816,#0b1026_25%,#1a0b33_50%,#120a2e_75%,#22103f)]"
+          className="animate-aurora pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,#050816,#140a2e_20%,#2a1259_45%,#120a2e_70%,#3b1140)]"
         />
         <div
           aria-hidden
-          className="bg-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_8%,rgba(168,85,247,0.28),transparent_42%),radial-gradient(circle_at_85%_25%,rgba(236,72,153,0.2),transparent_45%),radial-gradient(circle_at_50%_95%,rgba(99,102,241,0.25),transparent_50%)]"
         />
         <div
           aria-hidden
-          className="animate-float-slow pointer-events-none absolute -top-24 -left-28 h-80 w-80 rounded-full bg-purple-600/20 blur-3xl"
+          className="bg-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_45%)]"
         />
         <div
           aria-hidden
-          className="animate-float-slower pointer-events-none absolute top-1/3 -right-28 h-96 w-96 rounded-full bg-pink-600/15 blur-3xl"
+          className="bg-dots pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,transparent_35%,black)]"
         />
         <div
           aria-hidden
-          className="animate-float-slow pointer-events-none absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl"
+          className="animate-float-slow pointer-events-none absolute -top-24 -left-28 h-80 w-80 rounded-full bg-purple-600/25 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="animate-float-slower pointer-events-none absolute top-1/3 -right-28 h-96 w-96 rounded-full bg-pink-600/20 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="animate-float-slow pointer-events-none absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-indigo-600/25 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink-400/60 to-transparent"
         />
 
         <div className="relative">

@@ -41,23 +41,42 @@ const educationEntries: EducationEntry[] = [
 
 export default function EducationSection() {
   return (
-    <Card className="flex h-full w-full flex-col overflow-hidden transition-transform duration-300 hover:scale-[1.02]">
-      <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-t-xl bg-[linear-gradient(135deg,#4c1d95,#7c3aed_45%,#ec4899)]">
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
-        <div className="absolute -top-10 -left-10 h-32 w-32 rounded-full bg-white/15 blur-2xl" />
-        <div className="absolute -right-8 -bottom-12 h-36 w-36 rounded-full bg-pink-300/25 blur-2xl" />
+    <Card className="flex h-full w-full flex-col overflow-hidden border-white/10 bg-[#0b1026]/90 text-slate-100 transition-transform duration-300 hover:scale-[1.02]">
+      <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-t-xl bg-[linear-gradient(160deg,#0b1026,#241045_55%,#3b1140)]">
+        <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
+        <div className="animate-float-slow absolute -top-16 -left-10 h-40 w-40 rounded-full bg-purple-600/30 blur-3xl" />
+        <div className="animate-float-slower absolute -right-10 -bottom-16 h-44 w-44 rounded-full bg-pink-600/25 blur-3xl" />
 
-        <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-white/25 bg-white/15 shadow-xl backdrop-blur">
-          <GraduationCap className="h-10 w-10 text-white" aria-hidden />
+        {/* dotted arc path */}
+        <svg
+          aria-hidden
+          viewBox="0 0 240 90"
+          className="absolute inset-x-0 bottom-3 mx-auto h-20 w-60 text-white/25"
+        >
+          <path
+            d="M10 80 C 60 10, 120 10, 120 45 C 120 80, 180 80, 230 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeDasharray="2 6"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        <div className="relative flex h-24 w-24 items-center justify-center">
+          <div className="animate-spin-slow absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent,#a855f7,#ec4899,transparent)] opacity-90 blur-[2px]" />
+          <div className="absolute inset-[3px] rounded-full bg-[#0b1026]" />
+          <div className="absolute inset-[8px] rounded-full border border-white/10 bg-white/5 backdrop-blur" />
+          <GraduationCap className="relative h-10 w-10 text-white" aria-hidden />
         </div>
 
-        <span className="absolute top-5 left-5 rounded-full border border-white/25 bg-black/20 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+        <span className="absolute top-5 left-5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur">
           M.Sc. CS
         </span>
-        <span className="absolute top-8 right-5 rounded-full border border-white/25 bg-black/20 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+        <span className="absolute top-7 right-5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur">
           B.Sc. CS · CGPA 8.25
         </span>
-        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full border border-white/25 bg-black/20 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur">
           University of Calcutta
         </span>
       </div>
@@ -74,7 +93,7 @@ export default function EducationSection() {
         <p className="mb-7">
           Graduate in Computer Science and Currently pursuing M.Sc.
         </p>
-        <Collapsible className="mt-auto rounded-md data-[state=open]:bg-muted">
+        <Collapsible className="mt-auto rounded-md data-[state=open]:bg-white/5">
           <CollapsibleTrigger asChild>
             <Button variant="ghost" className="group w-full">
               Click to view my complete education details
