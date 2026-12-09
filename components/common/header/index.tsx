@@ -13,6 +13,7 @@ export default function HeaderSection() {
   const menuItems: MenuItem[] = [
     { href: "/", text: "Home" },
     { href: "/#about", text: "About" },
+    { href: "/#projects", text: "Projects" },
     { href: "/#contact", text: "Contact" },
     { href: "/gallery", text: " Gallery" },
   ];
