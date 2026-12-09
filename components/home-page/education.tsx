@@ -43,7 +43,6 @@ export default function EducationSection() {
   return (
     <Card className="flex h-full w-full flex-col overflow-hidden border-white/10 bg-[#0b1026]/90 text-slate-100 transition-transform duration-300 hover:scale-[1.02]">
       <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-t-xl bg-[linear-gradient(160deg,#0b1026,#241045_55%,#3b1140)]">
-        <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
         <div className="animate-float-slow absolute -top-16 -left-10 h-40 w-40 rounded-full bg-purple-600/30 blur-3xl" />
         <div className="animate-float-slower absolute -right-10 -bottom-16 h-44 w-44 rounded-full bg-pink-600/25 blur-3xl" />
 
