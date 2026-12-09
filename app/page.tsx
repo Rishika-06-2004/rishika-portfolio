@@ -27,7 +27,7 @@ export default function MyWeb() {
         <EducationSection />
         <SkillsSection />
       </section>
-      <Card className="mx-auto  w-full bg-red-300 dark:bg-blue-300 max-w-lg transition-transform duration-300 hover:scale-105">
+      <Card className="mx-auto mb-10 w-full bg-red-300 dark:bg-blue-300 max-w-lg transition-transform duration-300 hover:scale-105">
         <Link
           href="/about"
           className="text-violet-900 dark:text-center dark:text-orange-800 text-center text-2xl underline"
